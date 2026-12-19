@@ -1,0 +1,6 @@
+# checker output; only the widget source is kept
+*
+!.gitignore
+!widget.js
+!widget.json
+!look.json

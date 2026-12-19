@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "days until the next subscription renews, and each subscription (Claude Ultra Jan 14, Vercel Pro Jan 18) with its renewal date and days left",
+  "asked": "",
+  "theme": false,
+  "build": "subs",
+  "things": ["calendar leaf", "due-date stamp", "invoice", "credit card", "month timeline", "receipt stub"],
+  "ideas": [
+    {"name": "Calendar leaves", "body": "each subscription is a small tear-off calendar leaf: colored top band with the month, big day number below", "holds": "leaf shows the renewal date; hero beside it shows days left to the next one", "detail": "no prices, no card art", "own": false, "ground": "#F4F6FB, #FFFFFF, #E5484D, #1C2030; dark #15171F", "type": "default", "rows": "leaf at the start, name over 'Renews in N days', date tag at the end", "fit": 5, "calm": false},
+    {"name": "Month runway", "body": "a horizontal 30-day track from today, a dot for each renewal placed by its date", "holds": "dot position is days left; hero number is days to the first dot", "detail": "no calendar grid, no weekday labels", "own": false, "ground": "#0F1B3D, #1E2E5C, #7CC4FF, #FFFFFF; dark #0A1128", "type": "rounded", "rows": "colored dot, name, date and days left", "fit": 4, "calm": false},
+    {"name": "Due stamp", "body": "a round rubber-stamp ring around the days-left number, filled share is time used of the cycle", "holds": "ring fill is how close renewal is; center number is days left", "detail": "no texture, flat ring only", "own": false, "ground": "#FFF4E8, #FFFFFF, #C2410C, #2A1A10; dark #1C130C", "type": "default", "rows": "name, date, days left right aligned", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "white card, ink and gray text, one accent for the next renewal", "holds": "big number is days to next renewal; rows list each subscription", "detail": "no shapes beyond a small dot", "own": false, "ground": "#FFFFFF, #F2F3F5, #3B5BDB, #111111; dark #111214", "type": "default", "rows": "name over date, days left at the end", "fit": 4, "calm": true}
+  ]
+}
