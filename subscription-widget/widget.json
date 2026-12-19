@@ -1,1 +1,26 @@
-{"skill": "070e2f67.508303bd", "harness": "1.1", "name": "Subscription Renewals", "prompt": "Create a widget on my phone that shows me reminders for when my subscriptions end. My current subscriptions: Claude Ultra - renews January 14, Vercel Pro - renews January 18", "look": {"level": 3, "style": "Month runway", "idea": "How many days until the next subscription renews", "hero": "Days to the next renewal; a 31-day runway with a dot for each renewal, the next one peach", "archetype": "number", "palette": "deep pink ground, white ink, peach accent", "type": "rounded, hero 28 to 34"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "070e2f67.4a3ab429",
+ "harness": "1.1",
+ "name": "Subscription Renewals",
+ "prompt": "Create a widget on my phone that shows me reminders for when my subscriptions end. My current subscriptions: Claude Ultra - renews January 14, Vercel Pro - renews January 18. Also add Spotify, it renews December 23",
+ "look": {
+  "level": 3,
+  "style": "Month runway",
+  "idea": "How many days until the next subscription renews",
+  "hero": "Days to the next renewal; a 31-day runway with a dot for each renewal, the next one peach",
+  "archetype": "number",
+  "palette": "deep pink ground, white ink, peach accent",
+  "type": "rounded, hero 28 to 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

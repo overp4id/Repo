@@ -1,5 +1,5 @@
 // Subscription renewals: days until each subscription renews, the next one first.
-const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14] }, { name: "Vercel Pro", first: [2027, 1, 18] }];   // shortcut: assumes both renew monthly after these dates; make it yearly if they don't
+const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14] }, { name: "Vercel Pro", first: [2027, 1, 18] }, { name: "Spotify", first: [2026, 12, 23] }];   // shortcut: assumes both renew monthly after these dates; make it yearly if they don't
 const SPAN = 31;   // the runway: today at the left, 31 days ahead at the right
 
 // from start.js, as they are
@@ -68,25 +68,26 @@ widget = {
     const cap = Header({ height: 32 }, t("Renewals", 17, "semibold", { ...LEFT, minScale: 0.8 }));
     if (f === "small") return VStack(high, List({ id: "subs", spacing: 0 }, cap, list.map(s => VStack({ align: "leading", spacing: 0, height: H - 68, maxWidth: "infinity" },
       t(days(s.wait), 28, "bold", { accentable: true }), Spacer({ minLength: 0 }), runway(W - 40, 10, [s]), Spacer({ minLength: 0 }), pair(s.name, short(ctx, s.at), 13)))));
-    if (f === "medium") return HStack({ ...high, spacing: 16, align: "top" },
-      VStack({ align: "leading", spacing: 0, width: 120, height: H - 36, padding: { top: 8 }, frameAlign: "leading" }, hero("Next renewal", days(next.wait), 28), Spacer({ minLength: 0 }), runway(120, 12, list)),
-      List({ id: "subs", spacing: 0 }, cap, list.map(s => HStack({ spacing: 8, height: (H - 68) / 2, maxWidth: "infinity" }, dot(s, 8), pair(s.name, short(ctx, s.at) + " · " + days(s.wait), 13)))));
+    // medium: no Header, so the page buttons take a line of 24 under the rows
+    if (f === "medium") return HStack({ ...col, spacing: 16, align: "top" },
+      VStack({ align: "leading", spacing: 0, width: 120, height: H - 40, frameAlign: "leading" }, hero("Next renewal", days(next.wait), 28), Spacer({ minLength: 0 }), runway(120, 12, list)),
+      List({ id: "subs", spacing: 0 }, list.map(s => HStack({ spacing: 8, height: (H - 64) / 2, maxWidth: "infinity" }, dot(s, 8), pair(s.name, short(ctx, s.at) + " · " + days(s.wait), 13)))));
 
     // large, extraLarge and the iPad's extraWide
     const xl = f === "extraLarge", wide = f === "extraWide", d = xl ? 22 : 18, lane = d + 22, room = H - 40;
     const soon = t(next.name + " · " + sayDay(next.at, ctx.locale), 15, "regular", { color: accent });
-    const head = VStack({ align: "leading", spacing: 6, height: xl ? 124 : 88, maxWidth: "infinity", frameAlign: "topLeading" },
+    const HEAD = xl ? 124 : 64, head = VStack({ align: "leading", spacing: 6, height: HEAD, maxWidth: "infinity", frameAlign: "topLeading" },
       xl ? HStack({ spacing: 12, height: 44, align: "top", margin: { bottom: 10 } }, tile("calendar"), VStack({ align: "leading", spacing: 6 }, t("Subscriptions", 17, "semibold"), soon)) : null,
-      hero("Next renewal", days(next.wait)), xl ? null : soon);
+      hero("Next renewal", days(next.wait)));
     const row = h => s => HStack({ spacing: 12, height: h, maxWidth: "infinity" }, dot(s, 10), pair(s.name, sayDay(s.at, ctx.locale)),
       t(days(s.wait), 15, "semibold", { fixedSize: true, color: s.on ? accent : gray }));
-    const AHEAD = 70, ahead = VStack({ align: "leading", spacing: 8, height: AHEAD, frameAlign: "topLeading" }, second("After that", 15),
+    const AHEAD = 26 + 24 * list.length, ahead = VStack({ align: "leading", spacing: 8, height: AHEAD, frameAlign: "topLeading" }, second("After that", 15),
       Grid({ hSpacing: 16, vSpacing: 8 }, list.map(s => GridRow(t(s.name, 13, "semibold"), [1, 2, 3].map(k => second(short(ctx, renewal(s, s.today, k)), 13))))));
     if (wide) { const cw = (W - 40 - 32) / 2;
       return HStack({ ...col, spacing: 32, align: "top" },
         VStack({ align: "leading", spacing: 0, width: cw, height: room }, head, Spacer({ minLength: 0 }), runway(cw, d, list, true)),
         VStack({ align: "leading", spacing: 16, width: cw, height: room }, List({ id: "subs", spacing: 0 }, list.map(row((room - 16 - AHEAD) / list.length))), ahead)); }
-    const fixed = (xl ? 124 : 88) + lane + (xl ? AHEAD : 0) + 16 * (xl ? 3 : 2);
+    const fixed = HEAD + lane + (xl ? AHEAD : 0) + 16 * (xl ? 3 : 2);
     return VStack({ ...col, spacing: 16 }, head, runway(W - 40, d, list, true), List({ id: "subs", spacing: 0 }, list.map(row((room - fixed) / list.length))), xl ? ahead : null);
   },
   extraWide: ctx => widget.render(ctx),
