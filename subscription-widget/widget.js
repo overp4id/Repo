@@ -1,5 +1,6 @@
 // Subscription renewals: days until each subscription renews, the next one first.
-const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14] }, { name: "Vercel Pro", first: [2027, 1, 18] }, { name: "Spotify", first: [2026, 12, 23] }];   // shortcut: assumes both renew monthly after these dates; make it yearly if they don't
+const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14], price: 250 }, { name: "Vercel Pro", first: [2027, 1, 18], price: 20 }, { name: "Spotify", first: [2026, 12, 23], price: 13 }];   // shortcut: assumes all renew monthly after these dates; make one yearly if it isn't
+const CURRENCY = "USD";
 const SPAN = 31;   // the runway: today at the left, 31 days ahead at the right
 
 // from start.js, as they are
@@ -46,6 +47,12 @@ const days = n => (n === 0 ? "Today" : count(n, "day"));
 const when = n => (n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days");
 const short = (ctx, day) => sayDay(day, ctx.locale, { month: "short", day: "numeric" });
 const dot = (s, d) => Circle({ fill: s.on ? accent : ink, width: d, height: d, accentable: s.on });
+const money = (ctx, v) => new Intl.NumberFormat(ctx.locale, { style: "currency", currency: CURRENCY, minimumFractionDigits: Number.isInteger(v) ? 0 : 2 }).format(v);
+// A subscription in 2 lines: its name (and days left, with `left`; "rest" leaves the hero's next one blank), then its date, and its price in a column at the right.
+const item = (ctx, s, font, date, left) => VStack({ align: "leading", spacing: font > 13 ? 6 : 4, maxWidth: "infinity", frameAlign: "leading" },
+  HStack({ spacing: 8 }, t(s.name, font, "semibold", LEFT),
+    left ? t(days(s.wait), font, "semibold", { width: font * 4.4, frameAlign: "trailing", textAlign: "trailing", color: s.on ? accent : gray, hidden: left === "rest" && s.on }) : null),
+  HStack({ spacing: 8 }, second(date, font, LEFT), second(money(ctx, s.price), font, { width: font * 4.4, frameAlign: "trailing", textAlign: "trailing", privacy: true })));
 
 // The runway: a track from today to 31 days ahead, a dot for each renewal at its distance, the next one larger and peach.
 const runway = (w, d, list, labels) => { const place = n => d / 2 + (w - d) * Math.min(n, SPAN) / SPAN, below = { font: 13, weight: "semibold", width: 28 };
@@ -67,11 +74,11 @@ widget = {
     const col = { ...root, design: "rounded", align: "leading", spacing: 0 }, high = { ...col, padding: { horizontal: 4, bottom: 4 } };
     const cap = Header({ height: 32 }, t("Renewals", 17, "semibold", { ...LEFT, minScale: 0.8 }));
     if (f === "small") return VStack(high, List({ id: "subs", spacing: 0 }, cap, list.map(s => VStack({ align: "leading", spacing: 0, height: H - 68, maxWidth: "infinity" },
-      t(days(s.wait), 28, "bold", { accentable: true }), Spacer({ minLength: 0 }), runway(W - 40, 10, [s]), Spacer({ minLength: 0 }), pair(s.name, short(ctx, s.at), 13)))));
+      t(days(s.wait), 28, "bold", { accentable: true }), Spacer({ minLength: 0 }), runway(W - 40, 10, [s]), Spacer({ minLength: 0 }), item(ctx, s, 13, short(ctx, s.at))))));
     // medium: no Header, so the page buttons take a line of 24 under the rows
     if (f === "medium") return HStack({ ...col, spacing: 16, align: "top" },
       VStack({ align: "leading", spacing: 0, width: 120, height: H - 40, frameAlign: "leading" }, hero("Next renewal", days(next.wait), 28), Spacer({ minLength: 0 }), runway(120, 12, list)),
-      List({ id: "subs", spacing: 0 }, list.map(s => HStack({ spacing: 8, height: (H - 64) / 2, maxWidth: "infinity" }, dot(s, 8), pair(s.name, short(ctx, s.at) + " · " + days(s.wait), 13)))));
+      List({ id: "subs", spacing: 0 }, list.map(s => HStack({ spacing: 8, height: (H - 64) / 2, maxWidth: "infinity" }, dot(s, 8), item(ctx, s, 13, short(ctx, s.at), "rest")))));
 
     // large, extraLarge and the iPad's extraWide
     const xl = f === "extraLarge", wide = f === "extraWide", d = xl ? 22 : 18, lane = d + 22, room = H - 40;
@@ -79,8 +86,7 @@ widget = {
     const HEAD = xl ? 124 : 64, head = VStack({ align: "leading", spacing: 6, height: HEAD, maxWidth: "infinity", frameAlign: "topLeading" },
       xl ? HStack({ spacing: 12, height: 44, align: "top", margin: { bottom: 10 } }, tile("calendar"), VStack({ align: "leading", spacing: 6 }, t("Subscriptions", 17, "semibold"), soon)) : null,
       hero("Next renewal", days(next.wait)));
-    const row = h => s => HStack({ spacing: 12, height: h, maxWidth: "infinity" }, dot(s, 10), pair(s.name, sayDay(s.at, ctx.locale)),
-      t(days(s.wait), 15, "semibold", { fixedSize: true, color: s.on ? accent : gray }));
+    const row = h => s => HStack({ spacing: 12, height: h, maxWidth: "infinity" }, dot(s, 10), item(ctx, s, 15, sayDay(s.at, ctx.locale), true));
     const AHEAD = 26 + 24 * list.length, ahead = VStack({ align: "leading", spacing: 8, height: AHEAD, frameAlign: "topLeading" }, second("After that", 15),
       Grid({ hSpacing: 16, vSpacing: 8 }, list.map(s => GridRow(t(s.name, 13, "semibold"), [1, 2, 3].map(k => second(short(ctx, renewal(s, s.today, k)), 13))))));
     if (wide) { const cw = (W - 40 - 32) / 2;
