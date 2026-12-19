@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "office",
+  "core": "the next reminder (day, time, who) at a glance; every reminder with its weekday, time and what it is; a Done tick on each",
+  "asked": "",
+  "theme": false,
+  "build": "meeting",
+  "things": ["week strip of a planner", "appointment card", "desk calendar page", "sticky note", "bakery order ticket", "wall clock"],
+  "ideas": [
+    {"name": "Week strip", "body": "a row of 7 day letters, meeting days filled in the accent, today ringed", "holds": "the strip shows which days have a meeting; the hero names the next one; rows hold day, time, who", "detail": "no hours grid, no icons per row", "own": false, "ground": "#0E3B43, #F4F7F6, #F6B43C, #5E8C92, dark #082429", "type": "rounded", "rows": "day and time on line 1, who on line 2, a ring at the right to tick", "fit": 5, "calm": false},
+    {"name": "Appointment card", "body": "the next meeting as a big card: weekday huge, time beside, who under it", "holds": "the card is the next reminder; the rest stack under it as small cards", "detail": "no week view", "own": false, "ground": "#1F2A44, #FFFFFF, #FF7A59, #8A93A8, dark #121829", "type": "default", "rows": "small card per reminder", "fit": 4, "calm": false},
+    {"name": "Calendar page", "body": "a torn-off day page with the weekday on a red band", "holds": "the page shows the next day; its lines are the reminders", "detail": "no strip", "own": false, "ground": "#B3261E, #FFFFFF, #1C1B1F, #EDE7E6, dark #3A0E0B", "type": "default", "rows": "lines on the page", "fit": 3, "calm": false},
+    {"name": "Plain list", "body": "white card, ink text, one blue accent for the next item and the ticks", "holds": "header with count, rows with day and what", "detail": "no shape", "own": false, "ground": "#FFFFFF, #1C1C1E, #2F6FED, #8E8E93, dark #1C1C1E", "type": "default", "rows": "day bold, what under it", "fit": 4, "calm": true}
+  ]
+}
