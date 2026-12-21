@@ -1,5 +1,5 @@
 // Subscription renewals: days until each subscription renews, the next one first.
-const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14], price: 250 }, { name: "Vercel Pro", first: [2027, 1, 18], price: 20 }, { name: "Spotify", first: [2026, 12, 23], price: 13 }];   // shortcut: assumes all renew monthly after these dates; make one yearly if it isn't
+const SUBS = [{ name: "Claude Ultra", first: [2027, 1, 14], price: 250 }, { name: "Vercel Pro", first: [2027, 1, 18], price: 20 }, { name: "Spotify", first: [2027, 3, 21], price: 13 }];   // shortcut: assumes all renew monthly after these dates; make one yearly if it isn't
 const CURRENCY = "USD";
 const SPAN = 31;   // the runway: today at the left, 31 days ahead at the right
 
@@ -54,12 +54,12 @@ const item = (ctx, s, font, date, left) => VStack({ align: "leading", spacing: f
     left ? t(days(s.wait), font, "semibold", { width: font * 4.4, frameAlign: "trailing", textAlign: "trailing", color: s.on ? accent : gray, hidden: left === "rest" && s.on }) : null),
   HStack({ spacing: 8 }, second(date, font, LEFT), second(money(ctx, s.price), font, { width: font * 4.4, frameAlign: "trailing", textAlign: "trailing", privacy: true })));
 
-// The runway: a track from today to 31 days ahead, a dot for each renewal at its distance, the next one larger and peach.
+// The runway: a track from today to 31 days ahead, a dot for each renewal on it at its distance, the next one larger and peach.
 const runway = (w, d, list, labels) => { const place = n => d / 2 + (w - d) * Math.min(n, SPAN) / SPAN, below = { font: 13, weight: "semibold", width: 28 };
   return ZStack({ width: w, height: d + (labels ? 22 : 0), label: list.map(s => s.name + " renews " + when(s.wait)).join(", ") }, pin(
     Capsule({ fill: TRACK, width: w, height: 4, offset: { y: d / 2 - 2 } }),
     labels ? Text("Today", { ...below, width: 48, frameAlign: "leading", color: gray, hidden: list[0].wait < 8, offset: { y: d + 6 } }) : null,
-    list.map(s => { const x = place(s.wait), r = s.on ? d : Math.round(d * 0.7);
+    list.filter(s => s.wait <= SPAN).map(s => { const x = place(s.wait), r = s.on ? d : Math.round(d * 0.7);
       return [Circle({ fill: ground, width: r + 4, height: r + 4, offset: { x: x - r / 2 - 2, y: (d - r) / 2 - 2 } }),
         Circle({ fill: s.on ? accent : ink, width: r, height: r, offset: { x: x - r / 2, y: (d - r) / 2 }, accentable: s.on }),
         labels ? Text(String(partsOf(s.at).n), { ...below, color: s.on ? accent : gray, offset: { x: Math.min(w - 28, Math.max(0, x - 14)), y: d + 6 } }) : null]; }))); };
