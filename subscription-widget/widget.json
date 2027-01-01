@@ -1,8 +1,8 @@
 {
- "skill": "0c962cd2.9e1c2b43",
+ "skill": "97be1c24.0ea9f913",
  "harness": "1.1",
  "name": "Subscription Renewals",
- "prompt": "Create a widget on my phone that shows me reminders for when my subscriptions end. My current subscriptions: Claude Ultra - renews January 14, Vercel Pro - renews January 18. Also add Spotify, it renews March 21. Also add the prices under each (vercel is 20, claude is 250, and Spotify is 13)",
+ "prompt": "Create a widget on my phone that shows me reminders for when my subscriptions end. My current subscriptions: Claude Ultra - renews January 14, Vercel Pro - renews January 18. Also add Spotify, it renews March 21. Also add the prices under each (vercel is 20, claude is 250, and Spotify is 13). Also add that exactly 30 days from now (January 31) I have an ElevenLabs subscription renewing at $6",
  "look": {
   "level": 3,
   "style": "Month runway",
